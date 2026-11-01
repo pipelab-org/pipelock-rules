@@ -14,8 +14,8 @@ permissions:
   contents: read
 
 env:
-  PIPELOCK_VERSION: "3.6.0"
-  PIPELOCK_CANDIDATE_REF: "3e868ac5d5b62d3a2790958542171143af8a0e38"
+  PIPELOCK_VERSION: "3.8.0"
+  PIPELOCK_CANDIDATE_REF: "9e7b2c38326af2c5beb79efa6a0c98795d1336d7"
 
 jobs:
   validate:
@@ -65,14 +65,15 @@ jobs:
             version: 1.4.0
             sha256: 6197c4661d96854b1b5f36fe6ac7113522eeddccc8314bcfb1d5750ce6ce6610
           - bundle: healthcare-phi-pii
-            version: 1.5.0
-            sha256: ed6aeaf97a8928272254508d516e34e74fce4dfcfdf4a6ea1efac21b188aadc2
+            version: 3.8.0
+            source: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
 
       - name: Install declared minimum Pipelock
+        if: ${{ !matrix.source }}
         env:
           PIPELOCK_VERSION: ${{ matrix.version }}
           PIPELOCK_SHA256: ${{ matrix.sha256 }}
@@ -83,6 +84,33 @@ jobs:
           printf '%s  %s\n' "$PIPELOCK_SHA256" "/tmp/${archive}" | sha256sum -c -
           tar xzf "/tmp/${archive}" -C /usr/local/bin pipelock
           pipelock --version
+
+      - name: Set up Go for the source-built floor
+        if: ${{ matrix.source }}
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e  # v7.0.1
+        with:
+          go-version: '1.26'
+          cache: false
+
+      - name: Check out the exact floor candidate
+        if: ${{ matrix.source }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: luckyPipewrench/pipelock
+          ref: ${{ env.PIPELOCK_CANDIDATE_REF }}
+          path: .pipelock-candidate
+          persist-credentials: false
+
+      - name: Build and verify the declared floor
+        if: ${{ matrix.source }}
+        env:
+          FLOOR_VERSION: ${{ matrix.version }}
+        run: |
+          set -euo pipefail
+          test "$(git -C .pipelock-candidate rev-parse HEAD)" = "$PIPELOCK_CANDIDATE_REF"
+          make -C .pipelock-candidate VERSION="$FLOOR_VERSION" GIT_COMMIT="$PIPELOCK_CANDIDATE_REF" build
+          install -m 0755 .pipelock-candidate/pipelock /usr/local/bin/pipelock
+          test "$(pipelock --version)" = "pipelock version $FLOOR_VERSION"
 
       - name: Validate bundle at its declared floor
         run: make BUNDLE_NAME=${{ matrix.bundle }} validate

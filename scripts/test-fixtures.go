@@ -139,7 +139,7 @@ func testRules(rules []rule, fixtureRoot string) (int, []string) {
 			failures = append(failures, fmt.Sprintf("%s has no true-positive fixture", rule.id))
 			continue
 		}
-		if rule.validator != "" && rule.validator != "aba" {
+		if rule.validator != "" && validators[rule.validator] == nil {
 			failures = append(failures, fmt.Sprintf("%s fixture runner does not support validator %q", rule.id, rule.validator))
 			continue
 		}
@@ -204,11 +204,74 @@ func testFixtureFile(id, path string, compiled *regexp.Regexp, validator string,
 
 func effectiveMatch(compiled *regexp.Regexp, validator, input string) bool {
 	for _, match := range compiled.FindAllString(input, -1) {
-		if validator == "" || (validator == "aba" && validateABA(match)) {
+		if validator == "" || (validators[validator] != nil && validators[validator](match)) {
 			return true
 		}
 	}
 	return false
+}
+
+// Explicit support: unknown names must fail the fixture run, never silently
+// become shape-only. Real-scanner acceptance also checks this independent oracle.
+var validators = map[string]func(string) bool{
+	"aba": validateABA,
+	"dea": validateDEA,
+	"npi": validateNPI,
+}
+
+var deaToken = regexp.MustCompile(`(?i)\b[A-Z][A-Z9][0-9]{7}\b`)
+
+// Source: HL7 USDEANumber structural validation, steps 1-4.
+// https://terminology.hl7.org/7.4.0/en/NamingSystem-USDEANumber.html
+func validateDEA(input string) bool {
+	for _, token := range deaToken.FindAllString(input, -1) {
+		if len(token) != 9 {
+			continue
+		}
+		sum := 0
+		for i := 0; i < 6; i++ {
+			weight := 1
+			if i%2 == 1 {
+				weight = 2
+			}
+			sum += weight * int(token[i+2]-'0')
+		}
+		if sum%10 == int(token[8]-'0') {
+			return true
+		}
+	}
+	return false
+}
+
+// Source: CMS Requirements for NPI and NPI Check Digit (January 23, 2004).
+// https://www.cms.gov/Regulations-and-Guidance/Administrative-Simplification/NationalProvIdentStand/Downloads/NPIcheckdigit.pdf
+func validateNPI(input string) bool {
+	digits := ""
+	for i := range len(input) {
+		if input[i] >= '0' && input[i] <= '9' {
+			digits += string(input[i])
+		}
+	}
+	if len(digits) != 10 {
+		return false
+	}
+	// Check the full card identifier rather than assuming a bare NPI is ordinary
+	// Luhn: CMS requires the implied 80840 issuer prefix.
+	digits = "80840" + digits
+	sum := 0
+	double := false
+	for i := len(digits) - 1; i >= 0; i-- {
+		value := int(digits[i] - '0')
+		if double {
+			value *= 2
+			if value > 9 {
+				value -= 9
+			}
+		}
+		sum += value
+		double = !double
+	}
+	return sum%10 == 0
 }
 
 func validateABA(input string) bool {
@@ -219,6 +282,13 @@ func validateABA(input string) bool {
 		}
 	}
 	if len(digits) != 9 {
+		return false
+	}
+	// Match the engine's routing prefix policy as well as its checksum.
+	// ABA Routing Number Policy & Procedures, section III (registrar copy):
+	// https://risk.lexisnexis.com/-/media/files/financial%20services/articles/routing%20number%20policy_2026.pdf
+	prefix := int(digits[0])*10 + int(digits[1])
+	if !(prefix <= 12 || (prefix >= 21 && prefix <= 32) || (prefix >= 61 && prefix <= 72) || prefix == 80) {
 		return false
 	}
 	sum := 3*int(digits[0]+digits[3]+digits[6]) + 7*int(digits[1]+digits[4]+digits[7]) + int(digits[2]+digits[5]+digits[8])
