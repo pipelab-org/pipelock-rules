@@ -79,7 +79,7 @@ rules:
 
 `key_id` is the signing public key as 64 lowercase hex characters. Replace the placeholder with the bundle's signing public key before signing. See the [bundle signing guide](https://github.com/pipelab-org/pipelock/blob/main/docs/rules.md#signing-your-bundle).
 
-`tier` declares the bundle's trust tier. `required_features` lists the Pipelock engine features that every rule in the bundle needs. Increase `monotonic_version` for each published bundle version so Pipelock can reject rollbacks. Write `published_at` and `expires_at` as UTC RFC 3339 timestamps.
+`tier` declares the bundle's rule tier; it does not establish who signed it. `required_features` lists the Pipelock engine features that every rule in the bundle needs. Increase `monotonic_version` for each published bundle version so Pipelock can reject rollbacks. Write `published_at` and `expires_at` as UTC RFC 3339 timestamps.
 
 New bundles should use this layout:
 
