@@ -59,7 +59,7 @@ Each asset is prefixed with its bundle name, because a GitHub Release cannot hol
 Download the bundle, its detached signature, and the checksum file:
 
 ```bash
-base=https://github.com/luckyPipewrench/pipelock-rules/releases/latest/download
+base=https://github.com/pipelab-org/pipelock-rules/releases/latest/download
 curl -fsSLO "$base/pipelock-community-bundle.yaml"
 curl -fsSLO "$base/pipelock-community-bundle.yaml.sig"
 curl -fsSLO "$base/SHA256SUMS"
@@ -71,7 +71,7 @@ Fetch the official public key and confirm it is the one this repository publishe
 ```bash
 mkdir -p verify/agents/pipelock-official
 curl -fsSLo verify/agents/pipelock-official/id_ed25519.pub \
-  https://raw.githubusercontent.com/luckyPipewrench/pipelock-rules/main/.github/rules-official/pipelock-official.pub
+  https://raw.githubusercontent.com/pipelab-org/pipelock-rules/main/.github/rules-official/pipelock-official.pub
 printf '%s  %s\n' d63673b9fb7546dd5f223dc8df3b39a51eb8298d914fc602ba75c5d22910dd9f \
   verify/agents/pipelock-official/id_ed25519.pub | sha256sum -c -
 ```
