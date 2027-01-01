@@ -21,8 +21,8 @@
   <text x="44" y="296" font-family="'JetBrains Mono', 'JetBrainsMono Nerd Font', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#94a3b8">28 rules  ·  18 stable  ·  10 experimental</text>
   <rect x="612" y="58" width="564" height="258" rx="12" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
   <text x="632" y="92" font-family="'JetBrains Mono', 'JetBrainsMono Nerd Font', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" fill="#e2e8f0" font-weight="700">healthcare-phi-pii</text>
-  <text x="1156" y="92" font-family="'JetBrains Mono', 'JetBrainsMono Nerd Font', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#00e5a0" font-weight="600" text-anchor="end">2026.05.1</text>
-  <text x="632" y="114" font-family="'JetBrains Mono', 'JetBrainsMono Nerd Font', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#64748b">format 1  ·  needs Pipelock 1.5.0 or newer</text>
+  <text x="1156" y="92" font-family="'JetBrains Mono', 'JetBrainsMono Nerd Font', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#00e5a0" font-weight="600" text-anchor="end">2026.11.0</text>
+  <text x="632" y="114" font-family="'JetBrains Mono', 'JetBrainsMono Nerd Font', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#64748b">format 1  ·  needs Pipelock 3.8.0 or newer</text>
   <path d="M 632 130 L 1156 130" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1" stroke-linecap="butt" fill="none"/>
   <text x="632" y="167" font-family="'JetBrains Mono', 'JetBrainsMono Nerd Font', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#94a3b8">dlp</text>
   <rect x="740" y="153" width="341.71" height="20" rx="4" fill="#00e5a0" data-bundle="healthcare-phi-pii" data-type="dlp" data-stable="26"/>

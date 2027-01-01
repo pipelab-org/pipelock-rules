@@ -66,7 +66,7 @@ import sys
 
 source, dest = map(Path, sys.argv[1:])
 dest.write_text(source.read_text(encoding="utf-8").replace(
-    "Detects labeled 9-digit US bank routing (ABA RTN) numbers.",
+    "Detects labeled US routing numbers with a valid checksum and prefix in 00-12, 21-32, 61-72 or 80.",
     "Detects a deliberately changed routing-number description.",
     1,
 ), encoding="utf-8")

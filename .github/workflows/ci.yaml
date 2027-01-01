@@ -65,8 +65,8 @@ jobs:
             version: 1.4.0
             sha256: 6197c4661d96854b1b5f36fe6ac7113522eeddccc8314bcfb1d5750ce6ce6610
           - bundle: healthcare-phi-pii
-            version: 1.5.0
-            sha256: ed6aeaf97a8928272254508d516e34e74fce4dfcfdf4a6ea1efac21b188aadc2
+            version: 3.8.0
+            sha256: 3b6a9a6aa1185f80f3e32c393e4c47e0efe32356ec0746aec5050eeed4af9d6e
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -79,7 +79,7 @@ jobs:
         run: |
           set -euo pipefail
           archive="pipelock_${PIPELOCK_VERSION}_linux_amd64.tar.gz"
-          curl -fsSLo "/tmp/${archive}" "https://github.com/luckyPipewrench/pipelock/releases/download/v${PIPELOCK_VERSION}/${archive}"
+          curl -fsSLo "/tmp/${archive}" "https://github.com/pipelab-org/pipelock/releases/download/v${PIPELOCK_VERSION}/${archive}"
           printf '%s  %s\n' "$PIPELOCK_SHA256" "/tmp/${archive}" | sha256sum -c -
           tar xzf "/tmp/${archive}" -C /usr/local/bin pipelock
           pipelock --version

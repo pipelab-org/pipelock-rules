@@ -3,3 +3,7 @@ NPI: 3234567890
 NPI: 123456789
 just an id 1234567893
 provider 9876543210
+npi=2987654321
+National Provider ID: 1023456789
+national_provider_identifier: 2987654320
+NPI: 1234567890

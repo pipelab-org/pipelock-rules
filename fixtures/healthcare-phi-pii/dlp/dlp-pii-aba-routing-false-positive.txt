@@ -3,3 +3,6 @@ aba: ABCDEFGHI
 123456789 alone
 the routing was processed
 rtn: TEST
+routing: 123456789
+aba=987654321
+routing: 130000006

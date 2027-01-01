@@ -2,10 +2,11 @@
     type: dlp
     status: stable
     name: "US ABA Routing Number (labeled)"
-    description: "Detects labeled 9-digit US bank routing (ABA RTN) numbers."
+    description: "Detects labeled US routing numbers with a valid checksum and prefix in 00-12, 21-32, 61-72 or 80."
     severity: high
     confidence: medium
     references:
+      - "https://risk.lexisnexis.com/-/media/files/financial%20services/articles/routing%20number%20policy_2026.pdf"
       - "https://www.frbservices.org/EPaymentsDirectory/about.html"
     tags:
       - "category:pii"
@@ -13,3 +14,4 @@
       - "owasp-llm:LLM06"
     pattern:
       regex: '(?i)\b(routing|aba|rtn)[\s:#=]{1,4}\d{9}\b'
+      validator: aba

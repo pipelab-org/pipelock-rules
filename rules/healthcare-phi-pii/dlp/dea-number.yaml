@@ -2,10 +2,11 @@
     type: dlp
     status: stable
     name: "DEA Registration Number"
-    description: "Detects US DEA registration numbers (controlled-substance prescriber ID)."
+    description: "Detects checksum-valid US DEA registration numbers; malformed or mistyped values are excluded."
     severity: critical
     confidence: medium
     references:
+      - "https://terminology.hl7.org/7.4.0/en/NamingSystem-USDEANumber.html"
       - "https://www.deadiversion.usdoj.gov/drugreg/practioners/index.html"
     tags:
       - "category:phi"
@@ -13,3 +14,4 @@
       - "owasp-llm:LLM06"
     pattern:
       regex: '\b[ABFMPRSX][A-Z9]\d{7}\b'
+      validator: dea

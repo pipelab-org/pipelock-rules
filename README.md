@@ -110,6 +110,12 @@ rules:
   include_experimental: true
 ```
 
+### Healthcare identifier checks
+
+Upgrade Pipelock to 3.8.0 or newer before installing healthcare bundle `2026.11.0`. Older readers don't recognize the DEA and NPI validators.
+
+The DEA, NPI and US routing number rules check the final digit. Routing numbers also need a prefix in 00–12, 21–32, 61–72 or 80. A mistyped number can go undetected even after an explicit label. If you need to catch those values, keep a custom rule that matches the shape alone. A valid check digit doesn't prove that anyone issued the number.
+
 ## How a rule gets in
 
 <picture>

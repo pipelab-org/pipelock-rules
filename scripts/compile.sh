@@ -24,11 +24,11 @@ case "$BUNDLE_NAME" in
     MIN_PIPELOCK="1.4.0"
     ;;
   healthcare-phi-pii)
-    VERSION="2026.05.1"
+    VERSION="2026.11.0"
     AUTHOR="BGASoft, Inc."
     DESCRIPTION="PHI/PII detection rules for healthcare AI agents covering regex-detectable entries from HIPAA Safe Harbor's 18 identifiers, financial PII, and clinical-lab identifiers"
     HOMEPAGE="https://github.com/luckyPipewrench/pipelock-rules"
-    MIN_PIPELOCK="1.5.0"
+    MIN_PIPELOCK="3.8.0"
     ;;
   *)
     # A bundle this script does not recognize is a NEW bundle, and

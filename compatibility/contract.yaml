@@ -14,10 +14,10 @@ bundles:
     semantics: "adds community bundle detection patterns; contains no per-rule action and cannot replace core, standard, or other bundle patterns"
     rollback: "install refuses a same-version different digest; format 1 has no runtime monotonic rollback counter"
   - name: healthcare-phi-pii
-    version: "2026.05.1"
-    bundle_sha256: "74cc0cb579795c7d2cdff523170aaf3874c47dbc70f349673cf504dee11c639c"
+    version: "2026.11.0"
+    bundle_sha256: "8f090f7bff3555d7a324b35328c9897ea20dff7551d74536fcf39b3574639b53"
     format_version: 1
-    min_pipelock: "1.5.0"
+    min_pipelock: "3.8.0"
     tested_through_pipelock: "3.8.0"
-    semantics: "adds healthcare bundle detection patterns; contains no per-rule action and cannot replace core, standard, or other bundle patterns"
+    semantics: "adds healthcare patterns; DEA/NPI require check digits, ABA requires checksum and routing prefix; malformed labeled values are excluded; cannot replace core, standard, or other bundle patterns"
     rollback: "install refuses a same-version different digest; format 1 has no runtime monotonic rollback counter"
