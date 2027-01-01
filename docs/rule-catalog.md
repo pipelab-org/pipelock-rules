@@ -56,7 +56,7 @@ Version `2026.10.0` · format 1 · needs Pipelock 1.4.0 or newer · 28 rules · 
 
 ## healthcare-phi-pii
 
-Version `2026.05.1` · format 1 · needs Pipelock 1.5.0 or newer · 28 rules · author BGASoft, Inc.
+Version `2026.11.0` · format 1 · needs Pipelock 3.8.0 or newer · 28 rules · author BGASoft, Inc.
 
 ### Credentials and sensitive data (`dlp`)
 
@@ -65,7 +65,7 @@ Version `2026.05.1` · format 1 · needs Pipelock 1.5.0 or newer · 28 rules · 
 | `dlp-phi-admit-discharge-date` | Admission/Discharge/Service/Death Date (labeled) | high | stable | [www.hhs.gov](https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html) |
 | `dlp-phi-age-90-plus` | Age 90 or Above (labeled) | medium | stable | [www.hhs.gov](https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html#standard) |
 | `dlp-phi-cpt` | CPT/HCPCS Procedure Code (labeled) | medium | stable | [www.ama-assn.org](https://www.ama-assn.org/practice-management/cpt) |
-| `dlp-phi-dea-number` | DEA Registration Number | critical | stable | [www.deadiversion.usdoj.gov](https://www.deadiversion.usdoj.gov/drugreg/practioners/index.html) |
+| `dlp-phi-dea-number` | DEA Registration Number | critical | stable | [terminology.hl7.org](https://terminology.hl7.org/7.4.0/en/NamingSystem-USDEANumber.html) |
 | `dlp-phi-dob` | Date of Birth (labeled) | high | stable | [www.hhs.gov](https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html) |
 | `dlp-phi-fhir-patient` | FHIR Patient Resource | high | stable | [www.hl7.org](https://www.hl7.org/fhir/patient.html) |
 | `dlp-phi-hl7-pid` | HL7 v2 PID Segment | critical | stable | [www.hl7.org](https://www.hl7.org/implement/standards/product_brief.cfm?product_id=185) |
@@ -76,14 +76,14 @@ Version `2026.05.1` · format 1 · needs Pipelock 1.5.0 or newer · 28 rules · 
 | `dlp-phi-member-id` | Health Plan Member/Subscriber/Policy ID (labeled) | high | stable | [www.hhs.gov](https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html) |
 | `dlp-phi-mrn` | Medical Record Number (labeled) | critical | stable | [www.hhs.gov](https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html) |
 | `dlp-phi-ndc` | National Drug Code (labeled) | medium | stable | [www.fda.gov](https://www.fda.gov/drugs/drug-approvals-and-databases/national-drug-code-directory) |
-| `dlp-phi-npi` | National Provider Identifier (labeled) | high | stable | [www.cms.gov](https://www.cms.gov/Regulations-and-Guidance/Administrative-Simplification/NationalProvIdentStand) |
+| `dlp-phi-npi` | National Provider Identifier (labeled) | high | stable | [www.cms.gov](https://www.cms.gov/Regulations-and-Guidance/Administrative-Simplification/NationalProvIdentStand/Downloads/NPIcheckdigit.pdf) |
 | `dlp-phi-patient-email` | Patient/Subject Email Address (labeled) | critical | stable | [www.hhs.gov](https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html) |
 | `dlp-phi-phone-us` | US Phone Number | medium | stable | [www.nationalnanpa.com](https://www.nationalnanpa.com/) |
 | `dlp-phi-specimen-id` | Specimen/Sample ID (labeled) | high | stable | [www.cap.org](https://www.cap.org/laboratory-improvement/accreditation/laboratory-accreditation-program) |
 | `dlp-phi-ssn-labeled` | US Social Security Number (labeled) | critical | stable | [www.ssa.gov](https://www.ssa.gov/employer/randomization.html) |
 | `dlp-phi-ssn-strict` | US Social Security Number (strict format) | critical | stable | [www.ssa.gov](https://www.ssa.gov/employer/randomization.html) |
 | `dlp-phi-zip-plus-4` | ZIP+4 Postal Code | low | experimental | [faq.usps.com](https://faq.usps.com/s/article/ZIP-Code-The-Basics) |
-| `dlp-pii-aba-routing` | US ABA Routing Number (labeled) | high | stable | [www.frbservices.org](https://www.frbservices.org/EPaymentsDirectory/about.html) |
+| `dlp-pii-aba-routing` | US ABA Routing Number (labeled) | high | stable | [risk.lexisnexis.com](https://risk.lexisnexis.com/-/media/files/financial%20services/articles/routing%20number%20policy_2026.pdf) |
 | `dlp-pii-bank-account` | Bank Account Number (labeled) | high | stable | [www.consumerfinance.gov](https://www.consumerfinance.gov/consumer-tools/bank-accounts/) |
 | `dlp-pii-ein` | IRS Employer Identification Number (labeled) | high | stable | [www.irs.gov](https://www.irs.gov/businesses/small-businesses-self-employed/employer-id-numbers) |
 | `dlp-pii-itin` | IRS Individual Taxpayer Identification Number | critical | stable | [www.irs.gov](https://www.irs.gov/individuals/individual-taxpayer-identification-number) |

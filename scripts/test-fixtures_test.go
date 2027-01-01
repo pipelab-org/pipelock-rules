@@ -133,3 +133,42 @@ func TestParseRulesRejectsMalformedLaterRuleIDBeforeOverwrite(t *testing.T) {
 		t.Fatalf("parseRules error = %v", err)
 	}
 }
+
+func TestIdentifierValidators(t *testing.T) {
+	for _, tc := range []struct {
+		name, validator, pattern, input string
+		want                            bool
+	}{
+		{"DEA valid lower", "dea", `\b[ABFMPRSX][A-Z9]\d{7}\b`, "fa" + "9876547", true},
+		{"DEA invalid labeled", "dea", `\b[ABFMPRSX][A-Z9]\d{7}\b`, "DEA: fa" + "9876543", false},
+		{"DEA label", "dea", `\bDEA:\s+[ABFMPRSX][A-Z9]\d{7}\b`, "DEA: AB" + "1234563", true},
+		{"DEA later valid", "dea", `\b[ABFMPRSX][A-Z9]\d{7}\b`, "fa" + "9876543 AB" + "1234563", true},
+		{"NPI valid", "npi", `\bnpi:\s+[12]\d{9}\b`, "NPI: 1234567893", true},
+		{"NPI invalid", "npi", `\bnpi:\s+[12]\d{9}\b`, "NPI: 1234567890", false},
+		{"NPI later valid", "npi", `\bnpi:\s+[12]\d{9}\b`, "NPI: 1234567890; NPI: 1234567893", true},
+		{"ABA invalid prefix", "aba", `\brouting:\s+\d{9}\b`, "routing: 130000006", false},
+		{"ABA valid", "aba", `\brouting:\s+\d{9}\b`, "routing: 021000021", true},
+		{"shape unchanged", "", `\b[ABFMPRSX][A-Z9]\d{7}\b`, "fa" + "9876543", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := effectiveMatch(regexp.MustCompile("(?i)"+tc.pattern), tc.validator, tc.input); got != tc.want {
+				t.Fatalf("match=%v, want=%v", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestUnknownValidatorFailsFixtureRun(t *testing.T) {
+	root := t.TempDir()
+	dir := filepath.Join(root, "dlp")
+	if err := os.MkdirAll(dir, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "dlp-example-true-positive.txt"), []byte("example\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	_, failures := testRules([]rule{{id: "dlp-example", status: "experimental", pattern: "example", validator: "unknown"}}, root)
+	if len(failures) != 1 || !strings.Contains(failures[0], "does not support validator") {
+		t.Fatalf("failures=%v", failures)
+	}
+}

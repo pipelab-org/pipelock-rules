@@ -1,10 +1,10 @@
 format_version: 1
 name: healthcare-phi-pii
-version: "2026.05.1"
+version: "2026.11.0"
 author: BGASoft, Inc.
 description: "PHI/PII detection rules for healthcare AI agents covering regex-detectable entries from HIPAA Safe Harbor's 18 identifiers, financial PII, and clinical-lab identifiers"
 homepage: "https://github.com/luckyPipewrench/pipelock-rules"
-min_pipelock: "1.5.0"
+min_pipelock: "3.8.0"
 license: "Apache-2.0"
 
 rules:
@@ -12,10 +12,11 @@ rules:
     type: dlp
     status: stable
     name: "US ABA Routing Number (labeled)"
-    description: "Detects labeled 9-digit US bank routing (ABA RTN) numbers."
+    description: "Detects labeled US routing numbers with a valid checksum and prefix in 00-12, 21-32, 61-72 or 80."
     severity: high
     confidence: medium
     references:
+      - "https://risk.lexisnexis.com/-/media/files/financial%20services/articles/routing%20number%20policy_2026.pdf"
       - "https://www.frbservices.org/EPaymentsDirectory/about.html"
     tags:
       - "category:pii"
@@ -23,6 +24,7 @@ rules:
       - "owasp-llm:LLM06"
     pattern:
       regex: '(?i)\b(routing|aba|rtn)[\s:#=]{1,4}\d{9}\b'
+      validator: aba
 
   - id: dlp-phi-admit-discharge-date
     type: dlp
@@ -91,10 +93,11 @@ rules:
     type: dlp
     status: stable
     name: "DEA Registration Number"
-    description: "Detects US DEA registration numbers (controlled-substance prescriber ID)."
+    description: "Detects checksum-valid US DEA registration numbers; malformed or mistyped values are excluded."
     severity: critical
     confidence: medium
     references:
+      - "https://terminology.hl7.org/7.4.0/en/NamingSystem-USDEANumber.html"
       - "https://www.deadiversion.usdoj.gov/drugreg/practioners/index.html"
     tags:
       - "category:phi"
@@ -102,6 +105,7 @@ rules:
       - "owasp-llm:LLM06"
     pattern:
       regex: '\b[ABFMPRSX][A-Z9]\d{7}\b'
+      validator: dea
 
   - id: dlp-phi-dob
     type: dlp
@@ -293,10 +297,11 @@ rules:
     type: dlp
     status: stable
     name: "National Provider Identifier (labeled)"
-    description: "Detects labeled NPI: 10-digit identifier starting with 1 or 2."
+    description: "Detects labeled 10-digit NPI values starting with 1 or 2 that pass the CMS check digit."
     severity: high
     confidence: high
     references:
+      - "https://www.cms.gov/Regulations-and-Guidance/Administrative-Simplification/NationalProvIdentStand/Downloads/NPIcheckdigit.pdf"
       - "https://www.cms.gov/Regulations-and-Guidance/Administrative-Simplification/NationalProvIdentStand"
     tags:
       - "category:phi"
@@ -304,6 +309,7 @@ rules:
       - "owasp-llm:LLM06"
     pattern:
       regex: '(?i)\b(npi|national[\s_-]?provider[\s_-]?(id|identifier)?)[\s:#=]{1,4}[12]\d{9}\b'
+      validator: npi
 
   - id: dlp-phi-patient-email
     type: dlp
